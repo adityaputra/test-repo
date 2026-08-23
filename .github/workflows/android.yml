@@ -1,0 +1,34 @@
+name: Build Kotak Dunia APK
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Import project
+        run: godot --headless --editor --quit
+
+      - name: Build debug APK
+        run: |
+          mkdir -p build
+          godot --headless --export-debug "Android" build/KotakDunia.apk
+          ls -lh build/KotakDunia.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: KotakDunia-Android-v0.1
+          path: build/KotakDunia.apk
+          if-no-files-found: error
