@@ -1,0 +1,31 @@
+; Engine configuration file.
+; Kotak Dunia - simple kid-friendly block sandbox
+config_version=5
+
+[application]
+config/name="Kotak Dunia"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.08, 0.12, 0.18, 1)
+boot_splash/show_image=false
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/handheld/orientation=0
+window/vsync/vsync_mode=1
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+anti_aliasing/quality/msaa_3d=1
+
+[physics]
+common/enable_pause_aware_picking=true
+
+[gui]
+theme/default_font_multichannel_signed_distance_field=true
