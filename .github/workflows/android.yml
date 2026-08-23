@@ -18,6 +18,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Godot Android environment
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates ~/.config
+          mv /root/.local/share/godot/export_templates/4.7.2.stable ~/.local/share/godot/export_templates/4.7.2.stable
+          mv /root/.config/godot ~/.config/godot
+
       - name: Import project
         run: godot --headless --editor --quit
 
